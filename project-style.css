@@ -1,0 +1,530 @@
+/* Project Page Styles */
+:root {
+    --bg-primary: #0A0A0A;
+    --bg-secondary: #1A1A1A;
+    --text-primary: #FFFFFF;
+    --text-secondary: #B0B0B0;
+    --text-muted: #E0E0E0;
+    --accent-color: #B0B0B0;
+    --border-color: rgba(176, 176, 176, 0.2);
+    --shadow-color: rgba(0, 0, 0, 0.3);
+    --card-bg: rgba(255, 255, 255, 0.05);
+    --card-hover-bg: rgba(255, 255, 255, 0.08);
+}
+
+[data-theme="light"] {
+    --bg-primary: #FFFFFF;
+    --bg-secondary: #F8F9FA;
+    --text-primary: #0A0A0A;
+    --text-secondary: #666666;
+    --text-muted: #333333;
+    --accent-color: #333333;
+    --border-color: rgba(0, 0, 0, 0.1);
+    --shadow-color: rgba(0, 0, 0, 0.1);
+    --card-bg: rgba(0, 0, 0, 0.05);
+    --card-hover-bg: rgba(0, 0, 0, 0.08);
+}
+
+body {
+    font-family: 'Vazirmatn', sans-serif;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    line-height: 1.6;
+    direction: rtl;
+    transition: all 0.3s ease;
+}
+
+.container {
+    max-width: 1400px; /* افزایش عرض کانتینر */
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Back Button */
+.back-button {
+    position: fixed;
+    top: 30px;
+    right: 30px;
+    z-index: 1000;
+}
+
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 24px;
+    background: var(--card-bg);
+    color: var(--text-secondary);
+    text-decoration: none;
+    border-radius: 25px;
+    border: 1px solid var(--border-color);
+    transition: all 0.3s ease;
+    font-weight: 500;
+    backdrop-filter: blur(10px);
+}
+
+.back-link:hover {
+    background: var(--card-hover-bg);
+    color: var(--text-primary);
+    border-color: var(--accent-color);
+    box-shadow: 0 0 20px rgba(176, 176, 176, 0.3);
+    transform: translateY(-2px);
+}
+
+/* Floating Visit Button */
+.floating-visit-btn {
+    position: fixed;
+    bottom: 30px;
+    left: 30px;
+    z-index: 1000;
+}
+
+.visit-site-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 15px 25px;
+    background: linear-gradient(135deg, var(--accent-color), var(--text-primary));
+    color: var(--bg-primary);
+    text-decoration: none;
+    border-radius: 30px;
+    font-weight: 600;
+    font-size: 1.1rem;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 20px rgba(176, 176, 176, 0.3);
+    backdrop-filter: blur(10px);
+}
+
+.visit-site-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px rgba(176, 176, 176, 0.4);
+    background: linear-gradient(135deg, var(--text-primary), var(--accent-color));
+}
+
+/* Project Header */
+.project-header {
+    background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+    padding: 100px 0 80px;
+    border-bottom: 1px solid var(--border-color);
+    text-align: center;
+}
+
+.project-title {
+    font-size: 3rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 15px;
+    text-shadow: 0 2px 4px var(--shadow-color);
+}
+
+.project-subtitle {
+    font-size: 1.5rem;
+    color: var(--text-secondary);
+    margin-bottom: 30px;
+    font-weight: 400;
+}
+
+.project-description {
+    font-size: 1.2rem;
+    color: var(--text-muted);
+    max-width: 800px;
+    margin: 0 auto;
+    line-height: 1.8;
+}
+
+/* Project Main */
+.project-main {
+    padding: 80px 0;
+}
+
+.section-title {
+    font-size: 2.5rem;
+    font-weight: 600;
+    margin-bottom: 50px;
+    color: var(--text-primary);
+    text-align: center;
+    position: relative;
+    padding-bottom: 20px;
+}
+
+.section-title::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    right: 50%;
+    transform: translateX(50%);
+    width: 80px;
+    height: 3px;
+    background: linear-gradient(90deg, var(--accent-color), transparent);
+    border-radius: 2px;
+}
+
+/* Project Screenshots - اصلاح شده برای عکس‌های بزرگ‌تر */
+.project-screenshots {
+    margin-bottom: 100px;
+}
+
+.screenshots-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 80px; /* افزایش فاصله بین عکس‌ها */
+}
+
+.screenshot-item {
+    background: var(--card-bg);
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.screenshot-item:hover {
+    background: var(--card-hover-bg);
+    border-color: rgba(176, 176, 176, 0.4);
+    box-shadow: 0 15px 40px var(--shadow-color);
+    transform: translateY(-5px);
+}
+
+.screenshot-item img {
+    width: 100%;
+    height: auto;
+    min-height: 60vh; /* حداقل ارتفاع 60% از viewport */
+    max-height: 90vh; /* حداکثر ارتفاع 90% از viewport */
+    object-fit: contain; /* حفظ نسبت تصویر */
+    object-position: top; /* شروع از بالای تصویر */
+    display: block;
+    cursor: zoom-in; /* نشانگر زوم */
+    transition: all 0.3s ease;
+}
+
+.screenshot-item img:hover {
+    transform: scale(1.02); /* زوم ملایم هنگام هاور */
+}
+
+/* اضافه کردن قابلیت زوم برای عکس‌ها */
+.screenshot-item {
+    position: relative;
+    overflow: hidden;
+}
+
+.screenshot-item::before {
+    content: '🔍';
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    background: rgba(0, 0, 0, 0.7);
+    color: white;
+    padding: 10px 15px;
+    border-radius: 25px;
+    font-size: 1.2rem;
+    opacity: 0;
+    transition: all 0.3s ease;
+    z-index: 10;
+    backdrop-filter: blur(10px);
+}
+
+.screenshot-item:hover::before {
+    opacity: 1;
+}
+
+.screenshot-caption {
+    padding: 40px; /* افزایش padding */
+    text-align: center;
+    background: var(--card-bg);
+}
+
+.screenshot-caption h3 {
+    font-size: 1.8rem; /* افزایش سایز فونت */
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 20px;
+}
+
+.screenshot-caption p {
+    font-size: 1.2rem; /* افزایش سایز فونت */
+    color: var(--text-muted);
+    line-height: 1.8;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* Project Features */
+.project-features {
+    margin-bottom: 100px;
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); /* افزایش حداقل عرض */
+    gap: 40px;
+}
+
+.feature-item {
+    background: var(--card-bg);
+    padding: 40px 30px;
+    border-radius: 20px;
+    border: 1px solid var(--border-color);
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.feature-item:hover {
+    background: var(--card-hover-bg);
+    border-color: rgba(176, 176, 176, 0.4);
+    box-shadow: 0 10px 30px var(--shadow-color);
+    transform: translateY(-8px);
+}
+
+.feature-icon {
+    width: 80px;
+    height: 80px;
+    background: linear-gradient(135deg, var(--accent-color), var(--text-primary));
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 25px;
+    font-size: 2rem;
+    color: var(--bg-primary);
+    box-shadow: 0 5px 20px rgba(176, 176, 176, 0.3);
+}
+
+.feature-item h3 {
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 15px;
+}
+
+.feature-item p {
+    color: var(--text-muted);
+    line-height: 1.6;
+    font-size: 1rem;
+}
+
+/* Project Tools */
+.project-tools {
+    margin-bottom: 80px;
+}
+
+.tools-list {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap;
+}
+
+.tool-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    padding: 30px;
+    background: var(--card-bg);
+    border-radius: 20px;
+    border: 1px solid var(--border-color);
+    transition: all 0.3s ease;
+    min-width: 120px;
+}
+
+.tool-item:hover {
+    background: var(--card-hover-bg);
+    border-color: rgba(176, 176, 176, 0.4);
+    box-shadow: 0 10px 30px var(--shadow-color);
+    transform: translateY(-5px);
+}
+
+.tool-item i {
+    font-size: 2.5rem;
+    color: var(--accent-color);
+}
+
+.tool-item span {
+    font-weight: 600;
+    color: var(--text-primary);
+    font-size: 1.1rem;
+}
+
+/* Project Footer */
+.project-footer {
+    background: var(--bg-primary);
+    padding: 40px 0;
+    border-top: 1px solid var(--border-color);
+    text-align: center;
+}
+
+.project-footer p {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
+/* Responsive Design - اصلاح شده برای عکس‌های بزرگ‌تر */
+@media (max-width: 1200px) {
+    .container {
+        max-width: 1000px;
+    }
+    
+    .screenshot-item img {
+        min-height: 50vh;
+        max-height: 80vh;
+    }
+}
+
+@media (max-width: 768px) {
+    .container {
+        padding: 0 15px;
+        max-width: 100%;
+    }
+    
+    .back-button {
+        top: 20px;
+        right: 20px;
+    }
+    
+    .floating-visit-btn {
+        bottom: 20px;
+        left: 20px;
+    }
+    
+    .project-header {
+        padding: 80px 0 60px;
+    }
+    
+    .project-title {
+        font-size: 2.5rem;
+    }
+    
+    .project-subtitle {
+        font-size: 1.2rem;
+    }
+    
+    .project-description {
+        font-size: 1rem;
+    }
+    
+    .project-main {
+        padding: 60px 0;
+    }
+    
+    .section-title {
+        font-size: 2rem;
+    }
+    
+    .screenshots-grid {
+        gap: 60px;
+    }
+    
+    .screenshot-item img {
+        min-height: 40vh;
+        max-height: 70vh;
+    }
+    
+    .screenshot-caption {
+        padding: 30px 20px;
+    }
+    
+    .screenshot-caption h3 {
+        font-size: 1.5rem;
+    }
+    
+    .screenshot-caption p {
+        font-size: 1.1rem;
+    }
+    
+    .features-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+    
+    .tools-list {
+        gap: 20px;
+    }
+    
+    .tool-item {
+        min-width: 100px;
+        padding: 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .project-title {
+        font-size: 2rem;
+    }
+    
+    .project-subtitle {
+        font-size: 1rem;
+    }
+    
+    .section-title {
+        font-size: 1.5rem;
+    }
+    
+    .screenshot-item img {
+        min-height: 35vh;
+        max-height: 60vh;
+    }
+    
+    .screenshot-caption {
+        padding: 20px 15px;
+    }
+    
+    .screenshot-caption h3 {
+        font-size: 1.3rem;
+    }
+    
+    .screenshot-caption p {
+        font-size: 1rem;
+    }
+    
+    .feature-item {
+        padding: 30px 20px;
+    }
+    
+    .feature-icon {
+        width: 60px;
+        height: 60px;
+        font-size: 1.5rem;
+    }
+    
+    .tool-item {
+        min-width: 80px;
+        padding: 15px;
+    }
+    
+    .tool-item i {
+        font-size: 2rem;
+    }
+}
+
+/* اضافه کردن استایل‌های جدید برای نمایش بهتر */
+.screenshot-item {
+    position: relative;
+}
+
+.screenshot-item::after {
+    content: 'برای مشاهده جزئیات بیشتر، روی عکس کلیک کنید';
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    background: rgba(0, 0, 0, 0.8);
+    color: white;
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    opacity: 0;
+    transition: all 0.3s ease;
+    z-index: 10;
+    backdrop-filter: blur(10px);
+}
+
+.screenshot-item:hover::after {
+    opacity: 1;
+}
+
+/* بهبود کیفیت نمایش عکس‌ها */
+.screenshot-item img {
+    image-rendering: -webkit-optimize-contrast;
+    image-rendering: crisp-edges;
+    image-rendering: optimize-contrast;
+}
